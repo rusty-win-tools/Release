@@ -267,11 +267,9 @@ impl Review {
 
     fn comparison(&mut self, ui: &mut Ui, t: Palette, set: &ReviewSet) {
         if let Some(old) = &set.baseline {
-            ui.columns(2, |cols| {
-                panel(&mut cols[0], t, |ui| summary(ui, t, "BASELINE", old));
-                panel(&mut cols[1], t, |ui| {
-                    summary(ui, t, "CURRENT", &set.current)
-                });
+            pulse_ui::card_row(ui, t, 2, |cols| {
+                cols[0].scope(|ui| summary(ui, t, "BASELINE", old));
+                cols[1].scope(|ui| summary(ui, t, "CURRENT", &set.current));
             });
             ui.horizontal_wrapped(|ui| {
                 if ui.button("Swap inputs").clicked() {

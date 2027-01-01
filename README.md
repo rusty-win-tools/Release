@@ -51,7 +51,14 @@ You can also open a single `.xml`, `.appxmanifest` or `.msixmanifest`. Only that
 - Package-relative paths ignore case and separator differences. Release checks common logo, image, executable and start-page declarations. Missing references may require the complete bundle or a packaging-specific review. Compare uses architecture and resource ID to align targets; inspect the inventories when multiple packages share the same target. A missing or unreadable inner package leaves comparison coverage incomplete.
 - Supports ordinary stored/deflated ZIP and ZIP64 packages, UTF-8 and BOM-marked UTF-16 XML. No encrypted packages, DTDs or nested bundles. Stored inner packages are read by seeking; deflated inner packages are expanded in memory up to 128 MiB each and 256 MiB combined. Large releases should use standard stored bundle entries.
 - Per input: up to 512 declared members, 100,000 directory entries, 32 MiB of directory metadata, 512 MiB of counted ZIP reads, 2 MiB XML per manifest and 16 MiB XML combined. Additional limits on XML nodes, field lengths, manifest records, findings and directory depth keep unusual inputs bounded. Failed opens leave the previous review visible.
-- Inputs stay in memory for the session. Only the window lock and appearance preferences are kept under `%LOCALAPPDATA%\Rusty\Release.WinUI`. Reports contain file names, publisher information and declared paths; review them before sharing. Clipboard and file export are explicit actions.
+- Inputs stay in memory for the session. The window lock, optional update settings and appearance preferences are kept under `%LOCALAPPDATA%\Rusty\Release.WinUI`. Reports contain file names, publisher information and declared paths; review them before sharing. Clipboard and file export are explicit actions.
+
+## App updates
+
+**App updates > Check for updates** compares this copy with the latest stable release on GitHub.
+Turn on **Check automatically** for daily checks while the app is open and an in-app notice for each new version.
+Checks are optional and off by default. They request only this app's public release address, never upload
+your files or install anything. Check preferences and results are saved locally.
 
 ## Worksets and offline guide
 
